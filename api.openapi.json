@@ -235,6 +235,1749 @@
           }
         }
       }
+    },
+    "/systems": {
+      "get": {
+        "summary": "System names starting with some text, for completing a name as it is typed",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/NamePrefix"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "maxItems": 10,
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Up to 10 system names, in alphabetical order. Systems that share a name appear once each."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stations": {
+      "get": {
+        "summary": "Stations whose name, or whose system's name, starts with some text",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/NamePrefix"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "maxItems": 40,
+                  "description": "Up to 20 stations matching by their own name and up to 20 by their system's, sorted by system then station.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "Name of the station."
+                      },
+                      "system": {
+                        "type": "string",
+                        "description": "Name of the system the station is in."
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "system"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/search/systems": {
+      "get": {
+        "summary": "Systems matching a name or id64, allowing for typing mistakes",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SearchText"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "type": "string",
+                      "description": "The text searched for."
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "How many records match in all, of which at most 10 are given. Counts stop at 10,000."
+                    },
+                    "results": {
+                      "type": "array",
+                      "maxItems": 10,
+                      "description": "The best matches first.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id64": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "description": "ID64 of the system, a 64 bit unsigned integer."
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Name of the system."
+                          },
+                          "x": {
+                            "type": "number",
+                            "description": "X coordinate of the system, measured in light years."
+                          },
+                          "y": {
+                            "type": "number",
+                            "description": "Y coordinate of the system, measured in light years."
+                          },
+                          "z": {
+                            "type": "number",
+                            "description": "Z coordinate of the system, measured in light years."
+                          }
+                        },
+                        "required": [
+                          "id64",
+                          "name",
+                          "x",
+                          "y",
+                          "z"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "query",
+                    "count",
+                    "results"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/search": {
+      "get": {
+        "summary": "Systems, stations and bodies matching a name, id64 or market id, allowing for typing mistakes",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SearchText"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "type": "string",
+                      "description": "The text searched for."
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "How many records match in all, of which at most 10 are given. Counts stop at 10,000."
+                    },
+                    "results": {
+                      "type": "array",
+                      "maxItems": 10,
+                      "description": "The best matches first.",
+                      "items": {
+                        "$ref": "./model.openapi.json#/components/schemas/NameSearchResult"
+                      }
+                    }
+                  },
+                  "required": [
+                    "query",
+                    "count",
+                    "results"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nearest": {
+      "get": {
+        "summary": "The known system nearest a point",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "x",
+            "schema": {
+              "type": "number"
+            },
+            "required": true,
+            "description": "X coordinate of the point, measured in light years."
+          },
+          {
+            "in": "query",
+            "name": "y",
+            "schema": {
+              "type": "number"
+            },
+            "required": true,
+            "description": "Y coordinate of the point, measured in light years."
+          },
+          {
+            "in": "query",
+            "name": "z",
+            "schema": {
+              "type": "number"
+            },
+            "required": true,
+            "description": "Z coordinate of the point, measured in light years."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "system": {
+                      "type": "object",
+                      "properties": {
+                        "id64": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "description": "ID64 of the system, a 64 bit unsigned integer."
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "Name of the system."
+                        },
+                        "x": {
+                          "type": "number",
+                          "description": "X coordinate of the system, measured in light years."
+                        },
+                        "y": {
+                          "type": "number",
+                          "description": "Y coordinate of the system, measured in light years."
+                        },
+                        "z": {
+                          "type": "number",
+                          "description": "Z coordinate of the system, measured in light years."
+                        },
+                        "distance": {
+                          "type": "number",
+                          "minimum": 0,
+                          "description": "Distance from the point to the system, measured in light years."
+                        }
+                      },
+                      "required": [
+                        "id64",
+                        "name",
+                        "x",
+                        "y",
+                        "z",
+                        "distance"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "system"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/{kind}/sortable_fields": {
+      "get": {
+        "summary": "The fields a search can be sorted on",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SearchKind"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "./model.openapi.json#/components/schemas/SortableField"
+                      }
+                    }
+                  },
+                  "required": [
+                    "fields"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{kind}/searchable_fields": {
+      "get": {
+        "summary": "The fields a search can filter on",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SearchKind"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "./model.openapi.json#/components/schemas/SearchableField"
+                      }
+                    }
+                  },
+                  "required": [
+                    "fields"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/route": {
+      "post": {
+        "summary": "Plots a route using neutron star boosts",
+        "description": "Queues a neutron plotter route.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "$ref": "./model.openapi.json#/components/schemas/SystemReference",
+                    "description": "Where the route starts."
+                  },
+                  "to": {
+                    "$ref": "./model.openapi.json#/components/schemas/SystemReference",
+                    "description": "Where the route ends."
+                  },
+                  "range": {
+                    "type": "number",
+                    "description": "Jump range of the ship, measured in light years.",
+                    "minimum": 10
+                  },
+                  "via": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "./model.openapi.json#/components/schemas/SystemReference"
+                    },
+                    "description": "Systems to visit on the way, in order.",
+                    "maxItems": 10
+                  },
+                  "supercharge_multiplier": {
+                    "type": "number",
+                    "description": "How much a neutron star boost multiplies the jump range.",
+                    "default": 4
+                  }
+                },
+                "required": [
+                  "from",
+                  "to",
+                  "range"
+                ]
+              },
+              "encoding": {
+                "via": {
+                  "style": "form",
+                  "explode": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/Queued"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "500": {
+            "$ref": "#/components/responses/QueueFailed"
+          }
+        }
+      }
+    },
+    "/tourist/route": {
+      "post": {
+        "summary": "Plots a route visiting each of a list of systems",
+        "description": "Queues a tourist route, visiting each of the destinations.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "$ref": "./model.openapi.json#/components/schemas/SystemReference",
+                    "description": "Where the route starts."
+                  },
+                  "destination": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "./model.openapi.json#/components/schemas/SystemReference"
+                    },
+                    "description": "Systems to visit. Each is visited once, however often it is sent.",
+                    "minItems": 1
+                  },
+                  "range": {
+                    "type": "number",
+                    "description": "Jump range of the ship, measured in light years.",
+                    "minimum": 10
+                  },
+                  "final_destination": {
+                    "$ref": "./model.openapi.json#/components/schemas/SystemReference",
+                    "description": "Where the route ends, after the destinations."
+                  },
+                  "loop": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Return to the start. Ignored with a final_destination.",
+                    "default": 1
+                  }
+                },
+                "required": [
+                  "source",
+                  "destination",
+                  "range"
+                ]
+              },
+              "encoding": {
+                "destination": {
+                  "style": "form",
+                  "explode": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/Queued"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "500": {
+            "$ref": "#/components/responses/QueueFailed"
+          }
+        }
+      }
+    },
+    "/search/tourist/route/{guid}": {
+      "post": {
+        "summary": "Plots a tourist route visiting the systems a saved search finds",
+        "description": "Queues a tourist route visiting the systems of the first 500 results of a saved search.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "$ref": "./model.openapi.json#/components/schemas/SystemReference",
+                    "description": "Where the route starts."
+                  },
+                  "range": {
+                    "type": "number",
+                    "description": "Jump range of the ship, measured in light years.",
+                    "minimum": 10
+                  },
+                  "final_destination": {
+                    "$ref": "./model.openapi.json#/components/schemas/SystemReference",
+                    "description": "Where the route ends, after the destinations."
+                  },
+                  "loop": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Return to the start. Ignored with a final_destination.",
+                    "default": 1
+                  }
+                },
+                "required": [
+                  "source",
+                  "range"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/Queued"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "500": {
+            "$ref": "#/components/responses/QueueFailed"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "guid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Id of a saved bodies, systems or stations search."
+          }
+        ]
+      }
+    },
+    "/riches/route": {
+      "post": {
+        "summary": "Plots a route to bodies worth scanning",
+        "description": "Queues a road to riches route, visiting unpopulated systems with valuable bodies. For a signed in user, what they have already scanned or visited is left out.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "$ref": "./model.openapi.json#/components/schemas/SystemReference",
+                    "description": "Where the route starts."
+                  },
+                  "to": {
+                    "$ref": "./model.openapi.json#/components/schemas/SystemReference",
+                    "description": "Where the route ends. Without it, the route ends where it started, or wherever loop says."
+                  },
+                  "range": {
+                    "type": "number",
+                    "description": "Jump range of the ship, measured in light years.",
+                    "minimum": 10
+                  },
+                  "radius": {
+                    "type": "number",
+                    "description": "How far systems may be from the start, or from the line from the start to the end, measured in light years. More than 0."
+                  },
+                  "max_results": {
+                    "type": "integer",
+                    "description": "Most systems to visit.",
+                    "minimum": 1,
+                    "maximum": 1000
+                  },
+                  "loop": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Return to the start. Ignored with a to.",
+                    "default": 1
+                  },
+                  "body_types": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "./model.openapi.json#/components/schemas/BodySubtype"
+                    },
+                    "description": "Only these kinds of body. All kinds when not sent."
+                  },
+                  "max_distance": {
+                    "type": "number",
+                    "description": "Furthest a body may be from the arrival star, measured in light seconds. No limit when not sent. More than 0."
+                  },
+                  "avoid_thargoids": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Avoid systems with Thargoids.",
+                    "default": 1
+                  },
+                  "min_value": {
+                    "type": "integer",
+                    "description": "Least a body must be worth, measured in credits.",
+                    "minimum": 0,
+                    "default": 300000
+                  },
+                  "use_mapping_value": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Rank bodies by what they are worth mapped, not just scanned.",
+                    "default": 0
+                  }
+                },
+                "required": [
+                  "from",
+                  "range",
+                  "radius",
+                  "max_results"
+                ]
+              },
+              "encoding": {
+                "body_types": {
+                  "style": "form",
+                  "explode": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/Queued"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "500": {
+            "$ref": "#/components/responses/QueueFailed"
+          }
+        }
+      }
+    },
+    "/exobiology/route": {
+      "post": {
+        "summary": "Plots a route to bodies with valuable biological signals",
+        "description": "Queues an exobiology route, visiting systems whose bodies have valuable species. For a signed in user, what they have already scanned or visited is left out.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "$ref": "./model.openapi.json#/components/schemas/SystemReference",
+                    "description": "Where the route starts."
+                  },
+                  "to": {
+                    "$ref": "./model.openapi.json#/components/schemas/SystemReference",
+                    "description": "Where the route ends. Without it, the route ends where it started, or wherever loop says."
+                  },
+                  "range": {
+                    "type": "number",
+                    "description": "Jump range of the ship, measured in light years.",
+                    "minimum": 10
+                  },
+                  "radius": {
+                    "type": "number",
+                    "description": "How far systems may be from the start, or from the line from the start to the end, measured in light years. More than 0."
+                  },
+                  "max_results": {
+                    "type": "integer",
+                    "description": "Most systems to visit.",
+                    "minimum": 1,
+                    "maximum": 1000
+                  },
+                  "loop": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Return to the start. Ignored with a to.",
+                    "default": 1
+                  },
+                  "body_types": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "./model.openapi.json#/components/schemas/BodySubtype"
+                    },
+                    "description": "Only these kinds of body. All kinds when not sent."
+                  },
+                  "max_distance": {
+                    "type": "number",
+                    "description": "Furthest a body may be from the arrival star, measured in light seconds. No limit when not sent. More than 0."
+                  },
+                  "avoid_thargoids": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Avoid systems with Thargoids.",
+                    "default": 1
+                  },
+                  "min_value": {
+                    "type": "integer",
+                    "description": "Least a species must be worth, measured in credits.",
+                    "minimum": 0,
+                    "default": 500000
+                  }
+                },
+                "required": [
+                  "from",
+                  "range",
+                  "radius",
+                  "max_results"
+                ]
+              },
+              "encoding": {
+                "body_types": {
+                  "style": "form",
+                  "explode": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/Queued"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "500": {
+            "$ref": "#/components/responses/QueueFailed"
+          }
+        }
+      }
+    },
+    "/trade/route": {
+      "post": {
+        "summary": "Plots the most profitable trade route from a station",
+        "description": "Queues a trade route. Its result is a list of hops.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "starting_market_id": {
+                    "$ref": "./model.openapi.json#/components/schemas/MarketId",
+                    "description": "Where the route starts."
+                  },
+                  "starting_capital": {
+                    "type": "integer",
+                    "description": "Credits to start with.",
+                    "minimum": 0,
+                    "default": 1000
+                  },
+                  "max_cargo": {
+                    "type": "integer",
+                    "description": "Cargo capacity, measured in tonnes.",
+                    "minimum": 1,
+                    "default": 7
+                  },
+                  "max_hops": {
+                    "type": "integer",
+                    "description": "Most trades to make. Values outside the range are moved inside it.",
+                    "minimum": 1,
+                    "maximum": 10,
+                    "default": 1
+                  },
+                  "max_hop_distance": {
+                    "type": "number",
+                    "description": "Longest jump between stations, measured in light years; 0 for no limit.",
+                    "minimum": 0,
+                    "default": 100
+                  },
+                  "unique": {
+                    "type": "string",
+                    "enum": [
+                      "0",
+                      "1",
+                      "systems"
+                    ],
+                    "default": "0",
+                    "description": "1 to visit each station at most once, systems to visit each system at most once."
+                  },
+                  "requires_large_pad": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Only stations with a large landing pad.",
+                    "default": 0
+                  },
+                  "allow_prohibited": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Sell commodities where they are prohibited.",
+                    "default": 0
+                  },
+                  "allow_planetary": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Include stations on planets.",
+                    "default": 0
+                  },
+                  "allow_player_owned": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Include fleet carriers.",
+                    "default": 0
+                  },
+                  "allow_restricted_access": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "With allow_player_owned, include fleet carriers that restrict docking.",
+                    "default": 0
+                  },
+                  "permit": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Include systems that need a permit.",
+                    "default": 0
+                  },
+                  "max_system_distance": {
+                    "type": "integer",
+                    "description": "Furthest a station may be from the arrival star, measured in light seconds; 0 for no limit.",
+                    "minimum": 0,
+                    "default": 0
+                  },
+                  "max_price_age": {
+                    "type": "integer",
+                    "description": "Oldest a station's prices may be, measured in seconds; 0 for any age.",
+                    "minimum": 0,
+                    "default": 0
+                  }
+                },
+                "required": [
+                  "starting_market_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/Queued"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "500": {
+            "$ref": "#/components/responses/QueueFailed"
+          }
+        }
+      }
+    },
+    "/trade/loops": {
+      "post": {
+        "summary": "Finds the most profitable trade loops",
+        "description": "Queues a search for trade loops, galaxy wide or near a station.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "near_market_id": {
+                    "$ref": "./model.openapi.json#/components/schemas/MarketId",
+                    "description": "Only loops near this station. Needs within."
+                  },
+                  "within": {
+                    "type": "number",
+                    "description": "How near the station, measured in light years. Needs near_market_id. More than 0."
+                  },
+                  "loop_size": {
+                    "type": "integer",
+                    "description": "Stations in each loop. Values outside the range are moved inside it.",
+                    "minimum": 2,
+                    "maximum": 5,
+                    "default": 2
+                  },
+                  "top": {
+                    "type": "integer",
+                    "description": "Loops to give. Values outside the range are moved inside it.",
+                    "minimum": 1,
+                    "maximum": 50,
+                    "default": 10
+                  },
+                  "trips_per_station": {
+                    "type": "integer",
+                    "description": "Trips to consider from each station. Values outside the range are moved inside it.",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "default": 30
+                  },
+                  "min_supply": {
+                    "type": "integer",
+                    "description": "Least stock a commodity must have, measured in tonnes.",
+                    "minimum": 0,
+                    "default": 100
+                  },
+                  "max_hop_distance": {
+                    "type": "number",
+                    "description": "Longest jump between stations, measured in light years; 0 for no limit.",
+                    "minimum": 0,
+                    "default": 50
+                  },
+                  "allow_mined": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Include commodities that can only be mined.",
+                    "default": 0
+                  },
+                  "requires_large_pad": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Only stations with a large landing pad.",
+                    "default": 0
+                  },
+                  "allow_prohibited": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Sell commodities where they are prohibited.",
+                    "default": 0
+                  },
+                  "allow_planetary": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Include stations on planets.",
+                    "default": 0
+                  },
+                  "allow_player_owned": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Include fleet carriers.",
+                    "default": 0
+                  },
+                  "allow_restricted_access": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "With allow_player_owned, include fleet carriers that restrict docking.",
+                    "default": 0
+                  },
+                  "permit": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Include systems that need a permit.",
+                    "default": 0
+                  },
+                  "max_system_distance": {
+                    "type": "integer",
+                    "description": "Furthest a station may be from the arrival star, measured in light seconds; 0 for no limit.",
+                    "minimum": 0,
+                    "default": 0
+                  },
+                  "max_price_age": {
+                    "type": "integer",
+                    "description": "Oldest a station's prices may be, measured in seconds; 0 for any age.",
+                    "minimum": 0,
+                    "default": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/Queued"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "500": {
+            "$ref": "#/components/responses/QueueFailed"
+          }
+        }
+      }
+    },
+    "/trade/enroute": {
+      "post": {
+        "summary": "Plots a trade route between two stations",
+        "description": "Queues a trade route from one station to another, trading on the way.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "starting_market_id": {
+                    "$ref": "./model.openapi.json#/components/schemas/MarketId",
+                    "description": "Where the route starts."
+                  },
+                  "ending_market_id": {
+                    "$ref": "./model.openapi.json#/components/schemas/MarketId",
+                    "description": "Where the route ends."
+                  },
+                  "starting_capital": {
+                    "type": "integer",
+                    "description": "Credits to start with.",
+                    "minimum": 0,
+                    "default": 1000
+                  },
+                  "max_cargo": {
+                    "type": "integer",
+                    "description": "Cargo capacity, measured in tonnes.",
+                    "minimum": 1,
+                    "default": 7
+                  },
+                  "max_hops": {
+                    "type": "integer",
+                    "description": "Most trades to make; 0 for no limit. Values outside the range are moved inside it.",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "default": 10
+                  },
+                  "max_hop_distance": {
+                    "type": "number",
+                    "description": "Longest jump between stations, measured in light years; 0 for no limit.",
+                    "minimum": 0,
+                    "default": 100
+                  },
+                  "min_hop_distance": {
+                    "type": "number",
+                    "description": "Shortest jump between stations, measured in light years. No more than max_hop_distance.",
+                    "minimum": 0,
+                    "default": 0
+                  },
+                  "min_closer": {
+                    "type": "number",
+                    "description": "How much nearer the end each hop must get, measured in light years. No more than max_hop_distance.",
+                    "minimum": 0,
+                    "default": 0
+                  },
+                  "requires_large_pad": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Only stations with a large landing pad.",
+                    "default": 0
+                  },
+                  "allow_prohibited": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Sell commodities where they are prohibited.",
+                    "default": 0
+                  },
+                  "allow_planetary": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Include stations on planets.",
+                    "default": 0
+                  },
+                  "allow_player_owned": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Include fleet carriers.",
+                    "default": 0
+                  },
+                  "allow_restricted_access": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "With allow_player_owned, include fleet carriers that restrict docking.",
+                    "default": 0
+                  },
+                  "permit": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Include systems that need a permit.",
+                    "default": 0
+                  },
+                  "max_system_distance": {
+                    "type": "integer",
+                    "description": "Furthest a station may be from the arrival star, measured in light seconds; 0 for no limit.",
+                    "minimum": 0,
+                    "default": 0
+                  },
+                  "max_price_age": {
+                    "type": "integer",
+                    "description": "Oldest a station's prices may be, measured in seconds; 0 for any age.",
+                    "minimum": 0,
+                    "default": 0
+                  }
+                },
+                "required": [
+                  "starting_market_id",
+                  "ending_market_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/Queued"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "500": {
+            "$ref": "#/components/responses/QueueFailed"
+          }
+        }
+      }
+    },
+    "/fleetcarrier/route": {
+      "post": {
+        "summary": "Plots a fleet carrier route",
+        "description": "Queues a fleet carrier route through its destinations, in order.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "source_system": {
+                    "$ref": "./model.openapi.json#/components/schemas/SystemReference",
+                    "description": "Where the route starts."
+                  },
+                  "destination_systems": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "./model.openapi.json#/components/schemas/SystemReference"
+                    },
+                    "description": "Systems to visit, in order.",
+                    "minItems": 1
+                  },
+                  "refuel_destinations": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "./model.openapi.json#/components/schemas/SystemReference"
+                    },
+                    "description": "Destinations where the carrier refuels."
+                  },
+                  "capacity": {
+                    "type": "integer",
+                    "description": "Cargo capacity, measured in tonnes. Decimals are cut to whole numbers.",
+                    "minimum": 0,
+                    "default": 25000
+                  },
+                  "mass": {
+                    "type": "integer",
+                    "description": "Mass of the carrier, measured in tonnes.",
+                    "minimum": 0,
+                    "default": 25000
+                  },
+                  "capacity_used": {
+                    "type": "integer",
+                    "description": "Cargo space in use, including tritium in the market, measured in tonnes. No more than capacity.",
+                    "minimum": 0,
+                    "default": 0
+                  },
+                  "tritium_stored": {
+                    "type": "integer",
+                    "description": "Tritium in the cargo hold, measured in tonnes. No more than capacity_used.",
+                    "minimum": 0,
+                    "default": 0
+                  },
+                  "fuel_loaded": {
+                    "type": "integer",
+                    "description": "Tritium in the fuel tank, measured in tonnes.",
+                    "minimum": 0,
+                    "maximum": 1000,
+                    "default": 0
+                  },
+                  "calculate_starting_fuel": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Work out how much tritium to start with.",
+                    "default": 0
+                  }
+                },
+                "required": [
+                  "source_system",
+                  "destination_systems"
+                ]
+              },
+              "encoding": {
+                "destination_systems": {
+                  "style": "form",
+                  "explode": true
+                },
+                "refuel_destinations": {
+                  "style": "form",
+                  "explode": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/Queued"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "500": {
+            "$ref": "#/components/responses/QueueFailed"
+          }
+        }
+      }
+    },
+    "/colonisation/route": {
+      "post": {
+        "summary": "Plots a route for colonising a system",
+        "description": "Queues a colonisation route. The same request within a day gets the same job.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "destination_system": {
+                    "$ref": "./model.openapi.json#/components/schemas/SystemReference",
+                    "description": "The system to colonise."
+                  },
+                  "source_system": {
+                    "$ref": "./model.openapi.json#/components/schemas/SystemReference",
+                    "description": "Where the route starts. From the nearest colonisation contact when not sent."
+                  }
+                },
+                "required": [
+                  "destination_system"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/Queued"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "500": {
+            "$ref": "#/components/responses/QueueFailed"
+          }
+        }
+      }
+    },
+    "/generic/route": {
+      "post": {
+        "summary": "Plots a route for a ship, jump by jump",
+        "description": "Queues a galaxy plotter route. The same request within a day gets the same job.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "source_system": {
+                    "$ref": "./model.openapi.json#/components/schemas/SystemReference",
+                    "description": "Where the route starts."
+                  },
+                  "destination_system": {
+                    "$ref": "./model.openapi.json#/components/schemas/SystemReference",
+                    "description": "Where the route ends."
+                  },
+                  "algorithm": {
+                    "type": "string",
+                    "enum": [
+                      "beam",
+                      "fuel",
+                      "fuel_jumps",
+                      "guided",
+                      "optimistic",
+                      "pessimistic"
+                    ],
+                    "default": "beam",
+                    "description": "How the route is searched for:\n\n- `beam`: Searches many routes side by side, keeping the most promising few hundred at each jump, and widens the search on each pass while time allows. It finds the fewest jumps, and of those, the shortest route. Usually the best routes, and the quickest to plot.\n- `fuel`: Uses the least fuel possible. Expect a lot of short jumps, many more than the other algorithms.\n- `fuel_jumps`: Like fuel, but with fewer jumps. It still saves fuel, but you'll arrive with little to spare, so long routes may leave you short.\n- `guided`: Follows a neutron plotter route as a guide, heavily penalising anything more than 500 LY from it. It keeps to the general path of a neutron route, but can miss better routes further away, and may time out where stars are sparse.\n- `optimistic`: One of the older algorithms, kept for comparison; beam usually does better. It searches quickly at first, then more thoroughly on each pass while time allows, keeping the best route found. When supercharging, it avoids the regions with large gaps between neutron stars. Typically finds routes with the fewest jumps, given enough time.\n- `pessimistic`: One of the older algorithms, kept for comparison; beam usually does better. It plots in a single pass, for speed. On long routes it estimates the jumps left from a map of how many stars and neutron stars each region has, steering away from sparse regions. Quicker to calculate, but its routes usually have more jumps."
+                  },
+                  "base_mass": {
+                    "type": "number",
+                    "description": "Mass of the ship, measured in tonnes. More than 0."
+                  },
+                  "optimal_mass": {
+                    "type": "number",
+                    "description": "Optimised mass of the frame shift drive, measured in tonnes. More than 0."
+                  },
+                  "tank_size": {
+                    "type": "number",
+                    "description": "Size of the main fuel tank, measured in tonnes. More than 0."
+                  },
+                  "internal_tank_size": {
+                    "type": "number",
+                    "description": "Size of the reserve fuel tank, measured in tonnes. More than 0."
+                  },
+                  "max_fuel_per_jump": {
+                    "type": "number",
+                    "description": "Most fuel the frame shift drive uses in one jump, measured in tonnes. More than 0."
+                  },
+                  "fuel_multiplier": {
+                    "type": "number",
+                    "description": "Fuel multiplier of the frame shift drive. More than 0."
+                  },
+                  "fuel_power": {
+                    "type": "number",
+                    "description": "Fuel power of the frame shift drive. More than 0."
+                  },
+                  "range_boost": {
+                    "type": "number",
+                    "description": "Light years added to each jump, by a Guardian frame shift drive booster.",
+                    "default": 0
+                  },
+                  "ship_build": {
+                    "type": "string",
+                    "description": "The ship's build as JSON, preferably in SLEF, otherwise in Coriolis's format. Kept with the route."
+                  },
+                  "cargo": {
+                    "type": "integer",
+                    "description": "Cargo carried, measured in tonnes.",
+                    "minimum": 0,
+                    "default": 0
+                  },
+                  "reserve_size": {
+                    "type": "integer",
+                    "description": "Fuel to keep in reserve, measured in tonnes. At least internal_tank_size is kept.",
+                    "minimum": 0,
+                    "default": 0
+                  },
+                  "is_supercharged": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "The ship starts supercharged.",
+                    "default": 0
+                  },
+                  "use_supercharge": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Use neutron star boosts.",
+                    "default": 0
+                  },
+                  "use_injections": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Use frame shift drive injections on every jump.",
+                    "default": 0
+                  },
+                  "use_injections_when_required": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Use frame shift drive injections only when there is no other way on.",
+                    "default": 0
+                  },
+                  "exclude_secondary": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Leave out secondary stars, for boosts and refuelling.",
+                    "default": 0
+                  },
+                  "refuel_every_scoopable": {
+                    "$ref": "./model.openapi.json#/components/schemas/Flag",
+                    "description": "Refuel at every star that can be scooped.",
+                    "default": 1
+                  },
+                  "supercharge_multiplier": {
+                    "type": "number",
+                    "description": "How much a neutron star boost multiplies the jump range.",
+                    "default": 4
+                  },
+                  "injection_multiplier": {
+                    "type": "number",
+                    "description": "How much an injection multiplies the jump range.",
+                    "default": 2
+                  },
+                  "max_time": {
+                    "type": "integer",
+                    "description": "Longest to search, measured in seconds. Only for signed in users: at most 120, or 240 for patrons.",
+                    "minimum": 1,
+                    "default": 60
+                  }
+                },
+                "required": [
+                  "source_system",
+                  "destination_system",
+                  "base_mass",
+                  "optimal_mass",
+                  "tank_size",
+                  "internal_tank_size",
+                  "max_fuel_per_jump",
+                  "fuel_multiplier",
+                  "fuel_power"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/Queued"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "500": {
+            "$ref": "#/components/responses/QueueFailed"
+          }
+        }
+      }
+    },
+    "/engineer/route": {
+      "post": {
+        "summary": "Plots a route to the engineers for a list of blueprints",
+        "description": "Queues an engineer route.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "$ref": "./model.openapi.json#/components/schemas/SystemReference",
+                    "description": "Where the route starts."
+                  },
+                  "blueprints": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "description": "A blueprint to have applied to a module. Other properties are ignored.",
+                      "required": [
+                        "item",
+                        "blueprint",
+                        "grade"
+                      ],
+                      "properties": {
+                        "item": {
+                          "type": "string",
+                          "description": "The module, in any case, as listed by /engineer/blueprints."
+                        },
+                        "blueprint": {
+                          "type": "string",
+                          "description": "The blueprint, or another name for it, in any case."
+                        },
+                        "grade": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 5,
+                          "description": "Grade of the blueprint."
+                        },
+                        "effect": {
+                          "type": "string",
+                          "description": "An experimental effect, or another name for it, in any case."
+                        },
+                        "blueprint_done": {
+                          "type": "boolean",
+                          "description": "The module already has the blueprint, so only the effect is wanted."
+                        }
+                      }
+                    }
+                  },
+                  "engineers": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Only these engineers, by name as listed by /engineers. All engineers when not sent or empty."
+                  }
+                },
+                "required": [
+                  "source",
+                  "blueprints"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/Queued"
+          },
+          "400": {
+            "description": "the request is missing something or a blueprint cannot be planned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "./model.openapi.json#/components/schemas/Error"
+                    },
+                    {
+                      "$ref": "./model.openapi.json#/components/schemas/BlueprintError"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/QueueFailed"
+          }
+        }
+      }
+    },
+    "/results/{job}": {
+      "get": {
+        "summary": "A queued route: whether it is ready, and the route once it is",
+        "description": "Each route planner gives its own result. A route whose results have expired is queued again under the same job.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job",
+            "required": true,
+            "schema": {
+              "$ref": "./model.openapi.json#/components/schemas/JobId"
+            },
+            "description": "Id of the route's job, as given when it was queued."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the route is ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ok"
+                      ]
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "completed"
+                      ]
+                    },
+                    "job": {
+                      "$ref": "./model.openapi.json#/components/schemas/JobId"
+                    },
+                    "result": {
+                      "description": "The route, shaped by its route planner."
+                    },
+                    "parameters": {
+                      "type": "object",
+                      "description": "The route's request, as the planner was given it."
+                    },
+                    "created_at": {
+                      "$ref": "./model.openapi.json#/components/schemas/JobTimestamp"
+                    },
+                    "updated_at": {
+                      "$ref": "./model.openapi.json#/components/schemas/JobTimestamp"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "state",
+                    "job",
+                    "result",
+                    "parameters",
+                    "created_at",
+                    "updated_at"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "the route is not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "queued"
+                      ]
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "unstarted",
+                        "started"
+                      ]
+                    },
+                    "job": {
+                      "$ref": "./model.openapi.json#/components/schemas/JobId"
+                    },
+                    "parameters": {
+                      "type": "object",
+                      "description": "The route's request, as the planner was given it."
+                    },
+                    "created_at": {
+                      "$ref": "./model.openapi.json#/components/schemas/JobTimestamp"
+                    },
+                    "updated_at": {
+                      "$ref": "./model.openapi.json#/components/schemas/JobTimestamp"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "state",
+                    "job",
+                    "parameters",
+                    "created_at",
+                    "updated_at"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "description": "no route could be found, or an expired route could not be queued again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "./model.openapi.json#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "enum": [
+                            "Unable to find route"
+                          ]
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "failed"
+                          ]
+                        },
+                        "job": {
+                          "$ref": "./model.openapi.json#/components/schemas/JobId"
+                        },
+                        "parameters": {
+                          "type": "object",
+                          "description": "The route's request, as the planner was given it."
+                        },
+                        "reason": {
+                          "type": "string",
+                          "description": "Why no route was found, when known."
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status",
+                        "job",
+                        "parameters"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "BadRequest": {
+        "description": "the request is missing something or has a value out of range",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "./model.openapi.json#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "./model.openapi.json#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Queued": {
+        "description": "queued: fetch the route from /results/{job}",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "queued"
+                  ]
+                },
+                "job": {
+                  "$ref": "./model.openapi.json#/components/schemas/JobId"
+                }
+              },
+              "required": [
+                "status",
+                "job"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "QueueFailed": {
+        "description": "the route could not be queued",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "./model.openapi.json#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "NamePrefix": {
+        "in": "query",
+        "name": "q",
+        "schema": {
+          "type": "string"
+        },
+        "required": true,
+        "description": "The start of the name. Fewer than 2 characters finds nothing."
+      },
+      "SearchText": {
+        "in": "query",
+        "name": "q",
+        "schema": {
+          "type": "string"
+        },
+        "required": true,
+        "description": "The text to search for."
+      },
+      "SearchKind": {
+        "in": "path",
+        "name": "kind",
+        "required": true,
+        "description": "What is searched.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "bodies",
+            "systems",
+            "stations"
+          ]
+        }
+      }
     }
   }
 }

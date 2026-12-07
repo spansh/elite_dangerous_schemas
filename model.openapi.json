@@ -40,7 +40,7 @@
       "Ship": {
         "description": "Ship restrictions for the module.",
         "type": "string",
-        "enum": ["Adder","Alliance Challenger","Alliance Chieftain","Alliance Crusader","Anaconda","Asp Explorer","Asp Scout","Beluga Liner","Caspian Explorer","Cobra MkIII","Cobra MkIV","Cobra MkV","Corsair","Diamondback Explorer","Diamondback Scout","Dolphin","Eagle","Federal Assault Ship","Federal Corvette","Federal Dropship","Federal Gunship","Fer-de-Lance","Hauler","Imperial Clipper","Imperial Courier","Imperial Cutter","Imperial Eagle","Keelback","Kestrel Mk II","Krait MkII","Krait Phantom","Lynx Highliner","Mamba","Mandalay","Orca","Panther Clipper MkII","Python","Python MkII","Sidewinder","Type-10 Defender","Type-11 Prospector","Type-6 Transporter","Type-7 Transporter","Type-8 Transporter","Type-9 Heavy","Viper MkIII","Viper MkIV","Vulture"]
+        "enum": ["Adder","Alliance Challenger","Alliance Chieftain","Alliance Crusader","Anaconda","Anaconda Mk II","Asp Explorer","Asp Scout","Beluga Liner","Caspian Explorer","Cobra MkIII","Cobra MkIV","Cobra MkV","Corsair","Diamondback Explorer","Diamondback Scout","Dolphin","Eagle","Federal Assault Ship","Federal Corvette","Federal Dropship","Federal Gunship","Fer-de-Lance","Hauler","Imperial Clipper","Imperial Courier","Imperial Cutter","Imperial Eagle","Keelback","Kestrel Mk II","Krait MkII","Krait Phantom","Lynx Highliner","Mamba","Mandalay","Orca","Panther Clipper MkII","Python","Python MkII","Sidewinder","Type-10 Defender","Type-11 Prospector","Type-6 Transporter","Type-7 Transporter","Type-8 Transporter","Type-9 Heavy","Viper MkIII","Viper MkIV","Vulture"]
       },
       "Commodity": {
         "description": "Name of the commidity..",
@@ -2732,6 +2732,331 @@
         "items": {
           "$ref": "#/components/schemas/DumpFaction"
         }
+      },
+      "Error": {
+        "type": "object",
+        "description": "Details about the error",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Description of the error"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "FieldType": {
+        "type": "string",
+        "description": "The kind of values the field holds, which decides how it is searched or sorted.",
+        "enum": [
+          "boolean",
+          "combined",
+          "group",
+          "integer",
+          "keyword",
+          "numeric",
+          "real",
+          "special",
+          "string",
+          "timestamp",
+          "value_struct"
+        ]
+      },
+      "FieldSubtype": {
+        "type": "string",
+        "description": "For numeric fields, whether values are whole numbers; for special ones, which.",
+        "enum": [
+          "integer",
+          "real",
+          "belt",
+          "ring"
+        ]
+      },
+      "SortableField": {
+        "type": "object",
+        "description": "A field searches can be sorted on.",
+        "properties": {
+          "field": {
+            "type": "string",
+            "description": "Name of the field, as sent in a search's sort."
+          },
+          "type": {
+            "$ref": "#/components/schemas/FieldType"
+          },
+          "display_field": {
+            "type": "string",
+            "description": "The field the value is shown under, when it is not field."
+          }
+        },
+        "required": [
+          "field",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "Subfield": {
+        "type": "object",
+        "description": "One property of a field's nested entries.",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/FieldType"
+          },
+          "subtype": {
+            "$ref": "#/components/schemas/FieldSubtype"
+          },
+          "order": {
+            "type": "integer",
+            "description": "Position of the subfield when shown."
+          },
+          "primary": {
+            "type": "boolean",
+            "description": "The subfield that names each entry."
+          },
+          "hidden": {
+            "type": "boolean",
+            "description": "Searchable but not offered."
+          },
+          "multiple": {
+            "type": "boolean",
+            "description": "Several values can be searched for at once."
+          },
+          "is_logarithmic": {
+            "type": "boolean",
+            "description": "Its values are best chosen on a logarithmic scale."
+          },
+          "autocomplete": {
+            "type": "boolean",
+            "description": "Its values can be looked up as they are typed."
+          },
+          "autocomplete_url": {
+            "type": "string",
+            "description": "Where its values are looked up."
+          }
+        },
+        "required": [
+          "type",
+          "order"
+        ],
+        "additionalProperties": false
+      },
+      "NestedProperty": {
+        "type": "object",
+        "description": "A property of a field's nested entries.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the property."
+          },
+          "type": {
+            "$ref": "#/components/schemas/FieldType"
+          },
+          "subtype": {
+            "$ref": "#/components/schemas/FieldSubtype"
+          }
+        },
+        "required": [
+          "name",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "SearchableField": {
+        "type": "object",
+        "description": "A field searches can filter on.",
+        "properties": {
+          "field": {
+            "type": "string",
+            "description": "Name of the field, as sent in a search's filters."
+          },
+          "type": {
+            "$ref": "#/components/schemas/FieldType"
+          },
+          "subtype": {
+            "$ref": "#/components/schemas/FieldSubtype"
+          },
+          "is_logarithmic": {
+            "type": "boolean",
+            "description": "Its values are best chosen on a logarithmic scale."
+          },
+          "multiple": {
+            "type": "boolean",
+            "description": "Several values can be searched for at once."
+          },
+          "path": {
+            "type": "string",
+            "description": "Where its entries are stored, when not under field."
+          },
+          "display_field": {
+            "type": "string",
+            "description": "The field the value is shown under, when it is not field."
+          },
+          "subfield": {
+            "description": "The property naming each of its nested entries: its name, or for an amount field (value_struct) its name and type.",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/NestedProperty"
+              }
+            ]
+          },
+          "valuefield": {
+            "description": "The property holding each nested entry's amount: its name, or for an amount field (value_struct) its name and type.",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/NestedProperty"
+              }
+            ]
+          },
+          "subfields": {
+            "type": "object",
+            "description": "Its nested entries' properties, by name.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Subfield"
+            }
+          },
+          "field_values": {
+            "type": "string",
+            "description": "The name its values are looked up under."
+          },
+          "field_values_url": {
+            "type": "string",
+            "description": "Where its values are looked up as they are typed."
+          },
+          "ranges_by": {
+            "type": "string",
+            "description": "The subfield its value ranges are broken down by."
+          }
+        },
+        "required": [
+          "field",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "NameSearchResult": {
+        "description": "A record whose name, id64 or market id matches.",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "system"
+                ],
+                "description": "What the record is."
+              },
+              "record": {
+                "$ref": "#/components/schemas/SearchSystem"
+              }
+            },
+            "required": [
+              "type",
+              "record"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "station"
+                ],
+                "description": "What the record is."
+              },
+              "record": {
+                "$ref": "#/components/schemas/SearchStation"
+              }
+            },
+            "required": [
+              "type",
+              "record"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "body"
+                ],
+                "description": "What the record is."
+              },
+              "record": {
+                "$ref": "#/components/schemas/SearchBody"
+              }
+            },
+            "required": [
+              "type",
+              "record"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "SystemReference": {
+        "description": "A system, by its name (in any case) or its id64.",
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer",
+            "minimum": 1
+          }
+        ]
+      },
+      "Flag": {
+        "type": "integer",
+        "enum": [
+          0,
+          1
+        ],
+        "description": "1 for yes, 0 for no."
+      },
+      "MarketId": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Market id of a station."
+      },
+      "JobId": {
+        "type": "string",
+        "description": "Id of the route's job, used to fetch its results."
+      },
+      "JobTimestamp": {
+        "type": "string",
+        "description": "Date and time, as YYYY-MM-DDTHH:MM:SS."
+      },
+      "BlueprintError": {
+        "type": "object",
+        "description": "A blueprint that cannot be planned",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Description of the error"
+          },
+          "blueprint": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Position of the blueprint, counting from 0."
+          }
+        },
+        "required": [
+          "error",
+          "blueprint"
+        ],
+        "additionalProperties": false
       }
     }
   }

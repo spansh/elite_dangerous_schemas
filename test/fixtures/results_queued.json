@@ -1,0 +1,11 @@
+{
+  "created_at": "2026-12-07T17:45:06",
+  "job": "F0B14F22-F265-11F1-99E0-ECEFFC153FF4",
+  "parameters": {
+    "max_hops": "2",
+    "starting_market_id": 128666762
+  },
+  "state": "started",
+  "status": "queued",
+  "updated_at": "2026-12-07T17:45:06"
+}

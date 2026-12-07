@@ -1,0 +1,107 @@
+{
+  "created_at": "2026-12-07T17:45:06",
+  "job": "F0B14F22-F265-11F1-99E0-ECEFFC153FF4",
+  "parameters": {
+    "max_hops": "2",
+    "starting_market_id": 128666762
+  },
+  "result": [
+    {
+      "commodities": [
+        {
+          "amount": 4,
+          "destination_commodity": {
+            "buy_price": 0,
+            "demand": 59249,
+            "sell_price": 5067,
+            "supply": 0
+          },
+          "name": "Basic Medicines",
+          "profit": 4839,
+          "source_commodity": {
+            "buy_price": 228,
+            "demand": 1,
+            "sell_price": 205,
+            "supply": 97370
+          },
+          "total_profit": 19356
+        }
+      ],
+      "cumulative_profit": 19356,
+      "destination": {
+        "distance_to_arrival": 614,
+        "market_id": 3223664896,
+        "market_updated_at": 1794605190,
+        "station": "Bernoulli Dock",
+        "system": "LHS 1748",
+        "system_id64": 671491237273,
+        "x": 46.1875,
+        "y": -37.0625,
+        "z": -33.3125
+      },
+      "distance": 82.064731262507,
+      "source": {
+        "distance_to_arrival": 323,
+        "market_id": 128666762,
+        "market_updated_at": 1796664598,
+        "station": "Jameson Memorial",
+        "system": "Shinrarta Dezhra",
+        "system_id64": 3932277478106,
+        "x": 55.71875,
+        "y": 17.59375,
+        "z": 27.15625
+      },
+      "total_profit": 19356
+    },
+    {
+      "commodities": [
+        {
+          "amount": 7,
+          "destination_commodity": {
+            "buy_price": 0,
+            "demand": 3346,
+            "sell_price": 44496,
+            "supply": 0
+          },
+          "name": "Bauxite",
+          "profit": 43752,
+          "source_commodity": {
+            "buy_price": 744,
+            "demand": 1,
+            "sell_price": 713,
+            "supply": 496
+          },
+          "total_profit": 306264
+        }
+      ],
+      "cumulative_profit": 325620,
+      "destination": {
+        "distance_to_arrival": 1809,
+        "market_id": 3228960768,
+        "market_updated_at": 1796663307,
+        "station": "Mastracchio Park",
+        "system": "Bolg",
+        "system_id64": 1458242097874,
+        "x": -7.90625,
+        "y": 34.71875,
+        "z": 2.125
+      },
+      "distance": 96.6152060851448,
+      "source": {
+        "distance_to_arrival": 614,
+        "market_id": 3223664896,
+        "market_updated_at": 1794605190,
+        "station": "Bernoulli Dock",
+        "system": "LHS 1748",
+        "system_id64": 671491237273,
+        "x": 46.1875,
+        "y": -37.0625,
+        "z": -33.3125
+      },
+      "total_profit": 306264
+    }
+  ],
+  "state": "completed",
+  "status": "ok",
+  "updated_at": "2026-12-07T17:45:29"
+}

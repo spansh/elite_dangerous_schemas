@@ -107,6 +107,12 @@ Major versions will contain breaking changes.
       and star age in millions of years
     * Added units to coordinates (light years) and prices and values (credits)
     * Typos in descriptions
+* 3.4.0
+    * Documented the name lookups (/systems, /stations, /search/systems, /search) and the nearest system
+    * Documented the searchable and sortable field lists
+    * Documented the route planners' requests and the outline of their results (/results/{job})
+    * Added Anaconda Mk II to the ships
+    * Added a check that queues a route on the live site with each route planner, run with `pnpm run test_live_routes`
 
 ## See Also
 
