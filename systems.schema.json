@@ -89,15 +89,15 @@
           "type": "object",
           "properties": {
             "x": {
-              "description": "X coordinate of the system.",
+              "description": "X coordinate of the system, measured in light years.",
               "type": "number"
             },
             "y": {
-              "description": "Y coordinate of the system.",
+              "description": "Y coordinate of the system, measured in light years.",
               "type": "number"
             },
             "z": {
-              "description": "Z coordinate of the system.",
+              "description": "Z coordinate of the system, measured in light years.",
               "type": "number"
             }
           },

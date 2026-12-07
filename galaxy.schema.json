@@ -939,7 +939,7 @@
           "$ref": "#/definitions/FactionState"
         },
         "distanceToArrival": {
-          "description": "Distance to the system arrival point of the station, measured in Kilometres.",
+          "description": "Distance to the system arrival point of the station, measured in light seconds.",
           "type": "number",
           "minimum": 0
         },
@@ -990,17 +990,17 @@
           "type": "object",
           "properties": {
             "large": {
-              "description": "Numer of large landing pads of the station.",
+              "description": "Number of large landing pads of the station.",
               "type": "integer",
               "minimum": 0
             },
             "medium": {
-              "description": "Numer of medium landing pads of the station.",
+              "description": "Number of medium landing pads of the station.",
               "type": "integer",
               "minimum": 0
             },
             "small": {
-              "description": "Numer of small landing pads of the station.",
+              "description": "Number of small landing pads of the station.",
               "type": "integer",
               "minimum": 0
             }
@@ -1051,12 +1051,12 @@
                     "minimum": 0
                   },
                   "buyPrice": {
-                    "description": "Price the player can buy the commodity for.",
+                    "description": "Price the player can buy the commodity for, in credits.",
                     "type": "integer",
                     "minimum": 0
                   },
                   "sellPrice": {
-                    "description": "Price the player can sell the commodity for.",
+                    "description": "Price the player can sell the commodity for, in credits.",
                     "type": "integer",
                     "minimum": 0
                   }
@@ -1725,12 +1725,12 @@
           "minimum": 0
         },
         "innerRadius": {
-          "description": "Inner radius of the belt or ring, measured in Kilometres.",
+          "description": "Inner radius of the belt or ring, measured in metres.",
           "type": "number",
           "minimum": 0
         },
         "outerRadius": {
-          "description": "Outer radius of the belt or ring, measured in Kilometres.",
+          "description": "Outer radius of the belt or ring, measured in metres.",
           "type": "number",
           "minimum": 0
         },
@@ -1790,7 +1790,7 @@
           "type": "number"
         },
         "semiMajorAxis": {
-          "description": "The semi major axis of the body, measured in Kilometers.",
+          "description": "The semi major axis of the body, measured in astronomical units (AU).",
           "type": "number"
         },
         "orbitalEccentricity": {
@@ -1800,17 +1800,17 @@
           "maximum": 1
         },
         "orbitalInclination": {
-          "description": "The orbital inclinction of the body, measured in degrees.",
+          "description": "The orbital inclination of the body, measured in degrees.",
           "type": "number"
         },
         "argOfPeriapsis": {
-          "description": "The argument of periapsis the body, measured in degrees.",
+          "description": "The argument of periapsis of the body, measured in degrees.",
           "type": "number",
           "minimum": 0,
           "maximum": 360
         },
         "meanAnomaly": {
-          "description": "The mean of anomaly the body, measured in degrees.",
+          "description": "The mean anomaly of the body, measured in degrees.",
           "type": "number",
           "minimum": 0,
           "maximum": 360
@@ -1843,7 +1843,7 @@
           "$ref": "#/definitions/BodySubtype"
         },
         "distanceToArrival": {
-          "description": "Distance to the system arrival point of the body, measured in Kilometres.",
+          "description": "Distance to the system arrival point of the body, measured in light seconds.",
           "type": "number",
           "minimum": 0
         },
@@ -1852,7 +1852,7 @@
           "type": "boolean"
         },
         "age": {
-          "description": "Stars only.  The age of the star, measured in solar years.",
+          "description": "Stars only.  The age of the star, measured in millions of years.",
           "type": "integer",
           "minimum": 0
         },
@@ -1931,18 +1931,18 @@
           "$ref": "#/definitions/AtmosphereType"
         },
         "atmosphereComposition": {
-          "description": "Planets only.  Atmosphere composition of the planet, mapping each element to it's percentage.",
+          "description": "Planets only.  Atmosphere composition of the planet, mapping each element to its percentage.",
           "$ref": "#/definitions/ValueMapping"
         },
         "solidComposition": {
-          "description": "Planets only.  Solid composition of the planet, mapping each element to it's percentage.",
+          "description": "Planets only.  Solid composition of the planet, mapping each element to its percentage.",
           "$ref": "#/definitions/ValueMapping"
         },
         "terraformingState": {
           "$ref": "#/definitions/BodyTerraformingState"
         },
         "materials": {
-          "description": "Planets only.  Materials which can be found on the planet, mapping each material to it's percentage.",
+          "description": "Planets only.  Materials which can be found on the planet, mapping each material to its percentage.",
           "$ref": "#/definitions/ValueMapping"
         },
         "signals": {
@@ -2153,15 +2153,15 @@
           "type": "object",
           "properties": {
             "x": {
-              "description": "X coordinate of the system.",
+              "description": "X coordinate of the system, measured in light years.",
               "type": "number"
             },
             "y": {
-              "description": "Y coordinate of the system.",
+              "description": "Y coordinate of the system, measured in light years.",
               "type": "number"
             },
             "z": {
-              "description": "Z coordinate of the system.",
+              "description": "Z coordinate of the system, measured in light years.",
               "type": "number"
             }
           },
@@ -2317,7 +2317,7 @@
               "minimum": 0
             },
             "portsRemaining": {
-              "description": "Posts remaining in the Thargoid war in this system.",
+              "description": "Ports remaining in the Thargoid war in this system.",
               "type": "number",
               "minimum": 0
             },
