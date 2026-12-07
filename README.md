@@ -102,6 +102,11 @@ Major versions will contain breaking changes.
     * Added Formidine Rift region name (the game's name; The Formidine Rift is kept)
     * Fixed the API model to match the API: nearest_populated_distance is a number, power_conflict_progress
       entries name the power in power, genuses are objects with a name, and stations have body_has_atmosphere
+* 3.3.1
+    * Corrected units: semi major axis is in AU, distance to arrival in light seconds, ring and belt radii in metres
+      and star age in millions of years
+    * Added units to coordinates (light years) and prices and values (credits)
+    * Typos in descriptions
 
 ## See Also
 
