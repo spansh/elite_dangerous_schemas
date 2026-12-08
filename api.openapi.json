@@ -282,6 +282,19 @@
             },
             "required": false,
             "description": "1 to include fleet carriers, which are left out otherwise. Carriers are found by their carrier name as well as their name."
+          },
+          {
+            "in": "query",
+            "name": "markets",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "required": false,
+            "description": "1 to give only stations known to have a market."
           }
         ],
         "responses": {

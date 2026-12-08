@@ -118,6 +118,8 @@ Major versions will contain breaking changes.
       market and a large pad and is planetary, its carrier name, and its system's id64 and coordinates, leaving out
       any without a value
     * /stations leaves fleet carriers out unless carriers=1, and then also finds them by their carrier name
+* 3.6.0
+    * /stations gives only stations known to have a market with markets=1
 
 ## See Also
 

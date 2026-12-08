@@ -2570,7 +2570,7 @@
             }
           },
           "market_updated_at": {
-            "description": "The timestamp that the maret on the station was last updated, in UTC.",
+            "description": "The timestamp that the market on the station was last updated, in UTC.",
             "type": "string",
             "format": "date-time"
           },

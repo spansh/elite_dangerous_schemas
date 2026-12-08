@@ -106,6 +106,16 @@ const requests = [
       params: { q: 'Sol', carriers: 1 }
     },
     {
+      // Most of the first stations named Alvares have no known market
+      method: 'get',
+      path: '/api/stations',
+      params: { q: 'Alvares', markets: 1 },
+      check: (data) => {
+        expect(data).to.have.lengthOf(20);
+        expect(data.every((station) => station.has_market)).to.equal(true);
+      }
+    },
+    {
       method: 'get',
       path: '/api/search/systems',
       params: { q: 'Sol' },
