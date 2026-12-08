@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Abraham Lincoln",
+    "system": "Sol",
+    "market_id": 1,
+    "has_large_pad": true,
+    "is_planetary": false,
+    "system_id64": 10477373803,
+    "system_x": 0,
+    "system_y": 0,
+    "system_z": 0,
+    "type": null
+  }
+]

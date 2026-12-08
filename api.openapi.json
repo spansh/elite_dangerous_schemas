@@ -269,6 +269,19 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/NamePrefix"
+          },
+          {
+            "in": "query",
+            "name": "carriers",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "required": false,
+            "description": "1 to include fleet carriers, which are left out otherwise. Carriers are found by their carrier name as well as their name."
           }
         ],
         "responses": {
@@ -279,24 +292,9 @@
                 "schema": {
                   "type": "array",
                   "maxItems": 40,
-                  "description": "Up to 20 stations matching by their own name and up to 20 by their system's, sorted by system then station.",
+                  "description": "Up to 20 stations matching by their own name (or a fleet carrier's carrier name) and up to 20 by their system's, sorted by system then station.",
                   "items": {
-                    "type": "object",
-                    "properties": {
-                      "name": {
-                        "type": "string",
-                        "description": "Name of the station."
-                      },
-                      "system": {
-                        "type": "string",
-                        "description": "Name of the system the station is in."
-                      }
-                    },
-                    "required": [
-                      "name",
-                      "system"
-                    ],
-                    "additionalProperties": false
+                    "$ref": "./model.openapi.json#/components/schemas/StationLookup"
                   }
                 }
               }

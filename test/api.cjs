@@ -88,7 +88,22 @@ const requests = [
       method: 'get',
       path: '/api/stations',
       params: { q: 'Jameson Memorial' },
-      check: (data) => expect(data).to.deep.include({ name: 'Jameson Memorial', system: 'Shinrarta Dezhra' })
+      check: (data) => {
+        const station = data.find((found) => found.name === 'Jameson Memorial');
+        expect(station).to.include({ system: 'Shinrarta Dezhra', market_id: 128666762 });
+      }
+    },
+    {
+      // Fleet carriers only when asked for
+      method: 'get',
+      path: '/api/stations',
+      params: { q: 'Sol' },
+      check: (data) => expect(data.map((station) => station.type)).to.not.include('Drake-Class Carrier')
+    },
+    {
+      method: 'get',
+      path: '/api/stations',
+      params: { q: 'Sol', carriers: 1 }
     },
     {
       method: 'get',

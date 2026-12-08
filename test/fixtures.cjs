@@ -25,7 +25,7 @@ const routePlannerPaths = [
 const tradeRouteJob = '/api/results/F0B14F22-F265-11F1-99E0-ECEFFC153FF4';
 
 // Saved API responses, for what the live API can't be relied on to give in test/api.cjs: fields that come and go,
-// and routes, which would be queued on every run
+// and routes, which would be queued on every run. A fixture marked fails must not pass.
 const fixtures = [
   {
     // power_conflict_progress: only while powers are fighting over the system
@@ -47,6 +47,27 @@ const fixtures = [
     status: 202
   },
   {
+    // Fields without a value left out, and a fleet carrier as carriers=1 gives
+    file: 'station_lookup.json',
+    method: 'get',
+    path: '/api/stations',
+    check: (data) => expect(data.map((station) => station.type)).to.include('Drake-Class Carrier')
+  },
+  {
+    // Entries must have the fields every station has
+    file: 'station_lookup_names_only.json',
+    method: 'get',
+    path: '/api/stations',
+    fails: true
+  },
+  {
+    // A field without a value is left out, not null
+    file: 'station_lookup_null.json',
+    method: 'get',
+    path: '/api/stations',
+    fails: true
+  },
+  {
     file: 'results_trade_route.json',
     method: 'get',
     path: tradeRouteJob,
@@ -56,7 +77,8 @@ const fixtures = [
 
 for (const fixture of fixtures) {
   const status = fixture.status ?? 200;
-  it(`${fixture.method.toUpperCase()} ${fixture.path} (${status} saved in ${fixture.file}) passes OpenAPI check`, () => {
+  const outcome = fixture.fails ? 'fails' : 'passes';
+  it(`${fixture.method.toUpperCase()} ${fixture.path} (${status} saved in ${fixture.file}) ${outcome} OpenAPI check`, () => {
     const data = require(path.join(__dirname, 'fixtures', fixture.file));
     // The response must still have what it's here to test
     if (fixture.check) {
@@ -70,6 +92,10 @@ for (const fixture of fixtures) {
       config: { method: fixture.method },
       request: { path: fixture.path }
     };
-    expect(response).to.have.status(status).and.to.matchApiSchema();
+    if (fixture.fails) {
+      expect(response).to.not.matchApiSchema();
+    } else {
+      expect(response).to.have.status(status).and.to.matchApiSchema();
+    }
   });
 }

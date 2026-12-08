@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Solo Base",
+    "system": "Shinrarta Dezhra",
+    "market_id": 3,
+    "type": "Outpost",
+    "has_market": true,
+    "has_large_pad": false,
+    "is_planetary": false,
+    "distance_to_arrival": 10.5,
+    "market_updated_at": "2026-12-07T16:02:11Z",
+    "system_id64": 3932277478106,
+    "system_x": 55.71875,
+    "system_y": 17.59375,
+    "system_z": 27.15625
+  },
+  {
+    "name": "Abraham Lincoln",
+    "system": "Sol",
+    "market_id": 1,
+    "has_large_pad": true,
+    "is_planetary": false,
+    "system_id64": 10477373803,
+    "system_x": 0,
+    "system_y": 0,
+    "system_z": 0
+  },
+  {
+    "name": "K7Q-1HT",
+    "carrier_name": "Solace",
+    "system": "Sol",
+    "market_id": 3700000000,
+    "type": "Drake-Class Carrier",
+    "has_market": true,
+    "has_large_pad": true,
+    "is_planetary": false,
+    "distance_to_arrival": 412.25,
+    "market_updated_at": "2026-12-07T16:02:11Z",
+    "system_id64": 10477373803,
+    "system_x": 0,
+    "system_y": 0,
+    "system_z": 0
+  }
+]

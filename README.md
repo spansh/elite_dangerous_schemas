@@ -113,6 +113,11 @@ Major versions will contain breaking changes.
     * Documented the route planners' requests and the outline of their results (/results/{job})
     * Added Anaconda Mk II to the ships
     * Added a check that queues a route on the live site with each route planner, run with `pnpm run test_live_routes`
+* 3.5.0
+    * /stations gives each station's market id, type, distance to arrival and market update time, whether it has a
+      market and a large pad and is planetary, its carrier name, and its system's id64 and coordinates, leaving out
+      any without a value
+    * /stations leaves fleet carriers out unless carriers=1, and then also finds them by their carrier name
 
 ## See Also
 

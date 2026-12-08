@@ -2652,6 +2652,65 @@
         ],
         "additionalProperties": false
       },
+      "StationLookup": {
+        "description": "A station as the station name lookup gives it. Fields without a value are left out.",
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/SearchStation/properties/name"
+          },
+          "carrier_name": {
+            "$ref": "#/components/schemas/SearchStation/properties/carrier_name"
+          },
+          "system": {
+            "$ref": "#/components/schemas/SearchStation/properties/system_name"
+          },
+          "market_id": {
+            "$ref": "#/components/schemas/SearchStation/properties/market_id"
+          },
+          "type": {
+            "$ref": "#/components/schemas/SearchStation/properties/type"
+          },
+          "has_market": {
+            "$ref": "#/components/schemas/SearchStation/properties/has_market"
+          },
+          "has_large_pad": {
+            "$ref": "#/components/schemas/SearchStation/properties/has_large_pad"
+          },
+          "is_planetary": {
+            "$ref": "#/components/schemas/SearchStation/properties/is_planetary"
+          },
+          "distance_to_arrival": {
+            "$ref": "#/components/schemas/SearchStation/properties/distance_to_arrival"
+          },
+          "market_updated_at": {
+            "$ref": "#/components/schemas/SearchStation/properties/market_updated_at"
+          },
+          "system_id64": {
+            "$ref": "#/components/schemas/SearchStation/properties/system_id64"
+          },
+          "system_x": {
+            "$ref": "#/components/schemas/SearchStation/properties/system_x"
+          },
+          "system_y": {
+            "$ref": "#/components/schemas/SearchStation/properties/system_y"
+          },
+          "system_z": {
+            "$ref": "#/components/schemas/SearchStation/properties/system_z"
+          }
+        },
+        "required": [
+          "name",
+          "system",
+          "market_id",
+          "has_large_pad",
+          "is_planetary",
+          "system_id64",
+          "system_x",
+          "system_y",
+          "system_z"
+        ]
+      },
       "DumpFaction": {
         "type": "object",
         "properties": {
