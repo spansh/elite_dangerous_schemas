@@ -2405,6 +2405,41 @@
             "description": "Carrier only.  Access control of the station.",
             "type": "string"
           },
+          "visits_6h": {
+            "description": "Times the station was docked at in the last 6 hours, as players submitted to EDDN.",
+            "type": "integer",
+            "minimum": 0
+          },
+          "visits_12h": {
+            "description": "Times the station was docked at in the last 12 hours, as players submitted to EDDN.",
+            "type": "integer",
+            "minimum": 0
+          },
+          "visits_24h": {
+            "description": "Times the station was docked at in the last 24 hours, as players submitted to EDDN.",
+            "type": "integer",
+            "minimum": 0
+          },
+          "visits_7d": {
+            "description": "Times the station was docked at in the last 7 days, as players submitted to EDDN.",
+            "type": "integer",
+            "minimum": 0
+          },
+          "visits_30d": {
+            "description": "Times the station was docked at in the last 30 days, as players submitted to EDDN.",
+            "type": "integer",
+            "minimum": 0
+          },
+          "visits_all_time": {
+            "description": "Times the station was docked at since records began, as players submitted to EDDN.",
+            "type": "integer",
+            "minimum": 0
+          },
+          "trending_24h": {
+            "description": "How many times busier the station was in the last 24 hours than on an average day of the 30 before, smoothed so quiet stations don't swing.  Only for stations docked at 20 or more times in the last 24 hours.",
+            "type": "number",
+            "minimum": 0
+          },
           "primary_economy": {
             "description": "Primary economy for the station.",
             "$ref": "#/components/schemas/Economy"
@@ -2649,6 +2684,46 @@
           "has_large_pad",
           "is_planetary",
           "name"
+        ],
+        "additionalProperties": false
+      },
+      "StationPopularity": {
+        "description": "How often a station is docked at, as the station popularity dump gives it.",
+        "type": "object",
+        "properties": {
+          "market_id": {
+            "$ref": "#/components/schemas/SearchStation/properties/market_id"
+          },
+          "visits_6h": {
+            "$ref": "#/components/schemas/SearchStation/properties/visits_6h"
+          },
+          "visits_12h": {
+            "$ref": "#/components/schemas/SearchStation/properties/visits_12h"
+          },
+          "visits_24h": {
+            "$ref": "#/components/schemas/SearchStation/properties/visits_24h"
+          },
+          "visits_7d": {
+            "$ref": "#/components/schemas/SearchStation/properties/visits_7d"
+          },
+          "visits_30d": {
+            "$ref": "#/components/schemas/SearchStation/properties/visits_30d"
+          },
+          "visits_all_time": {
+            "$ref": "#/components/schemas/SearchStation/properties/visits_all_time"
+          },
+          "trending_24h": {
+            "$ref": "#/components/schemas/SearchStation/properties/trending_24h"
+          }
+        },
+        "required": [
+          "market_id",
+          "visits_6h",
+          "visits_12h",
+          "visits_24h",
+          "visits_7d",
+          "visits_30d",
+          "visits_all_time"
         ],
         "additionalProperties": false
       },
