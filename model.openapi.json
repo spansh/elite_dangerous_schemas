@@ -2694,6 +2694,24 @@
           "market_id": {
             "$ref": "#/components/schemas/SearchStation/properties/market_id"
           },
+          "name": {
+            "$ref": "#/components/schemas/SearchStation/properties/name"
+          },
+          "system_id64": {
+            "$ref": "#/components/schemas/SearchStation/properties/system_id64"
+          },
+          "system_name": {
+            "$ref": "#/components/schemas/SearchStation/properties/system_name"
+          },
+          "system_x": {
+            "$ref": "#/components/schemas/SearchStation/properties/system_x"
+          },
+          "system_y": {
+            "$ref": "#/components/schemas/SearchStation/properties/system_y"
+          },
+          "system_z": {
+            "$ref": "#/components/schemas/SearchStation/properties/system_z"
+          },
           "visits_6h": {
             "$ref": "#/components/schemas/SearchStation/properties/visits_6h"
           },
