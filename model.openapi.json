@@ -2691,26 +2691,30 @@
         "description": "How often a station is docked at, as the station popularity dump gives it.",
         "type": "object",
         "properties": {
-          "market_id": {
-            "$ref": "#/components/schemas/SearchStation/properties/market_id"
+          "id": {
+            "$ref": "#/components/schemas/Station/properties/id"
           },
           "name": {
-            "$ref": "#/components/schemas/SearchStation/properties/name"
+            "$ref": "#/components/schemas/Station/properties/name"
           },
-          "system_id64": {
-            "$ref": "#/components/schemas/SearchStation/properties/system_id64"
-          },
-          "system_name": {
-            "$ref": "#/components/schemas/SearchStation/properties/system_name"
-          },
-          "system_x": {
-            "$ref": "#/components/schemas/SearchStation/properties/system_x"
-          },
-          "system_y": {
-            "$ref": "#/components/schemas/SearchStation/properties/system_y"
-          },
-          "system_z": {
-            "$ref": "#/components/schemas/SearchStation/properties/system_z"
+          "system": {
+            "description": "The station's system, laid out as in the galaxy dumps.",
+            "type": "object",
+            "required": [
+              "id64"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id64": {
+                "$ref": "#/components/schemas/DumpSystem/properties/id64"
+              },
+              "name": {
+                "$ref": "#/components/schemas/DumpSystem/properties/name"
+              },
+              "coords": {
+                "$ref": "#/components/schemas/DumpSystem/properties/coords"
+              }
+            }
           },
           "visits_6h": {
             "$ref": "#/components/schemas/SearchStation/properties/visits_6h"
@@ -2735,7 +2739,7 @@
           }
         },
         "required": [
-          "market_id",
+          "id",
           "visits_6h",
           "visits_12h",
           "visits_24h",
