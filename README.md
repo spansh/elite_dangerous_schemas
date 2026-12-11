@@ -122,7 +122,7 @@ Major versions will contain breaking changes.
     * /stations gives only stations known to have a market with markets=1
     * Stations in search results have how many times they were docked at in the last 6, 12 and 24 hours,
       7 and 30 days and in all, and how much busier the last 24 hours were than usual, all searchable
-    * station_popularity.json.gz in the downloads: each station's dock counts, every 30 minutes
+    * station_popularity.json.gz in the downloads: each station's dock counts as a JSON array, every 30 minutes
 
 ## See Also
 

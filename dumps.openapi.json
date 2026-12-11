@@ -57,14 +57,17 @@
     "/station_popularity.json.gz": {
       "get": {
         "summary": "Fetch how often each station is docked at",
-        "description": "One JSON object per line, for each station ever docked at.  Updated every 30 minutes.",
+        "description": "A JSON array, one station per line, of each station ever docked at.  Updated every 30 minutes.",
         "responses": {
           "200": {
             "description": "ok",
             "content": {
-              "application/jsonl": {
+              "application/json": {
                 "schema": {
-                  "$ref": "./model.openapi.json#/components/schemas/StationPopularity"
+                  "type": "array",
+                  "items": {
+                    "$ref": "./model.openapi.json#/components/schemas/StationPopularity"
+                  }
                 }
               }
             }
