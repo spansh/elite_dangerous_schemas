@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-04/schema",
   "$id": "https://docs.spansh.co.uk/factions.schema.json",
-  "title": "Spansh Systems",
+  "title": "Spansh Factions",
   "description": "Full Faction files downloaded from https://spansh.co.uk/downloads",
   "$ref": "#/definitions/MultiDumpFaction",
   "definitions": {

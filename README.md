@@ -11,6 +11,8 @@ These schema files can be used to validate the data which can be downloaded from
 * <https://docs.spansh.co.uk/systems.schema.json> JSON Schema Draft 4
 * <https://docs.spansh.co.uk/galaxy.schema.json> JSON Schema Draft 4
 * <https://docs.spansh.co.uk/factions.schema.json> JSON Schema Draft 4
+* <https://docs.spansh.co.uk/station_popularity.schema.json> JSON Schema Draft 4, for
+  <https://downloads.spansh.co.uk/station_popularity.json.gz>
 
 However, old versions of each of these schemas can be downloaded via the putting the relevant values into following link.
 
@@ -120,10 +122,16 @@ Major versions will contain breaking changes.
     * /stations leaves fleet carriers out unless carriers=1, and then also finds them by their carrier name
 * 3.6.0
     * /stations gives only stations known to have a market with markets=1
+* 3.7.0
     * Stations in search results have how many times they were docked at in the last 6, 12 and 24 hours,
       7 and 30 days and in all, and how much busier the last 24 hours were than usual, all searchable
-    * station_popularity.json.gz in the downloads: each station's dock counts, name and system as a JSON array, every
-      30 minutes
+    * station_popularity.json.gz in the downloads: each station's dock counts, every 30 minutes
+* 3.8.0
+    * station_popularity.json.gz is a JSON array, with each station's name and system laid out as the galaxy dumps
+      lay them out
+* 3.9.0
+    * station_popularity.schema.json for the station popularity download
+    * factions.schema.json is titled Spansh Factions
 
 ## See Also
 

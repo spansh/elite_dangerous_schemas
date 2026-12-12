@@ -1,0 +1,44 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Spansh API",
+    "description": "API documentation for [https://downloads.spansh.co.uk/](https://downloads.spansh.co.uk/).",
+    "version": "0.0.1"
+  },
+  "servers": [
+    {
+      "url": "https://downloads.spansh.co.uk",
+      "description": "Spansh download server"
+    }
+  ],
+  "paths": {
+    "/{filename}": {
+      "get": {
+        "summary": "Fetch how often each station is docked at.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "filename",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "description": "Filename of the station popularity dump."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./model.openapi.json#/components/schemas/MultiStationPopularity"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -87,6 +87,7 @@ declare -a SCHEMA_BUILDS=(
   "galaxy.downloads.openapi.json|galaxy.schema.json"
   "systems.downloads.openapi.json|systems.schema.json"
   "factions.downloads.openapi.json|factions.schema.json"
+  "station_popularity.downloads.openapi.json|station_popularity.schema.json"
 )
 
 REPO_ROOT=$(git rev-parse --show-toplevel)

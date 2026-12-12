@@ -2687,6 +2687,13 @@
         ],
         "additionalProperties": false
       },
+      "MultiStationPopularity": {
+        "description": "The station popularity dump: one entry per station.  Pretty printed to show one station per line.",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/StationPopularity"
+        }
+      },
       "StationPopularity": {
         "description": "How often a station is docked at, as the station popularity dump gives it.",
         "type": "object",

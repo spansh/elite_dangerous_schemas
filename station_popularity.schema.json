@@ -1,0 +1,155 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema",
+  "$id": "https://docs.spansh.co.uk/station_popularity.schema.json",
+  "title": "Spansh Station Popularity",
+  "description": "Station popularity files downloaded from https://downloads.spansh.co.uk/station_popularity.json.gz",
+  "$ref": "#/definitions/MultiStationPopularity",
+  "definitions": {
+    "id": {
+      "description": "Market ID of the station.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "name": {
+      "description": "Name of the station",
+      "type": "string"
+    },
+    "id64": {
+      "description": "ID64 of the system, a 64 bit unsigned integer.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "name-2": {
+      "description": "Name of the system.",
+      "type": "string"
+    },
+    "coords": {
+      "description": "Coordinates of the system.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "X coordinate of the system, measured in light years.",
+          "type": "number"
+        },
+        "y": {
+          "description": "Y coordinate of the system, measured in light years.",
+          "type": "number"
+        },
+        "z": {
+          "description": "Z coordinate of the system, measured in light years.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "additionalProperties": false
+    },
+    "visits_6h": {
+      "description": "Times the station was docked at in the last 6 hours, as players submitted to EDDN.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "visits_12h": {
+      "description": "Times the station was docked at in the last 12 hours, as players submitted to EDDN.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "visits_24h": {
+      "description": "Times the station was docked at in the last 24 hours, as players submitted to EDDN.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "visits_7d": {
+      "description": "Times the station was docked at in the last 7 days, as players submitted to EDDN.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "visits_30d": {
+      "description": "Times the station was docked at in the last 30 days, as players submitted to EDDN.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "visits_all_time": {
+      "description": "Times the station was docked at since records began, as players submitted to EDDN.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "trending_24h": {
+      "description": "How many times busier the station was in the last 24 hours than on an average day of the 30 before, smoothed so quiet stations don't swing.  Only for stations docked at 20 or more times in the last 24 hours.",
+      "type": "number",
+      "minimum": 0
+    },
+    "StationPopularity": {
+      "description": "How often a station is docked at, as the station popularity dump gives it.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "name": {
+          "$ref": "#/definitions/name"
+        },
+        "system": {
+          "description": "The station's system, laid out as in the galaxy dumps.",
+          "type": "object",
+          "required": [
+            "id64"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id64": {
+              "$ref": "#/definitions/id64"
+            },
+            "name": {
+              "$ref": "#/definitions/name-2"
+            },
+            "coords": {
+              "$ref": "#/definitions/coords"
+            }
+          }
+        },
+        "visits_6h": {
+          "$ref": "#/definitions/visits_6h"
+        },
+        "visits_12h": {
+          "$ref": "#/definitions/visits_12h"
+        },
+        "visits_24h": {
+          "$ref": "#/definitions/visits_24h"
+        },
+        "visits_7d": {
+          "$ref": "#/definitions/visits_7d"
+        },
+        "visits_30d": {
+          "$ref": "#/definitions/visits_30d"
+        },
+        "visits_all_time": {
+          "$ref": "#/definitions/visits_all_time"
+        },
+        "trending_24h": {
+          "$ref": "#/definitions/trending_24h"
+        }
+      },
+      "required": [
+        "id",
+        "visits_6h",
+        "visits_12h",
+        "visits_24h",
+        "visits_7d",
+        "visits_30d",
+        "visits_all_time"
+      ],
+      "additionalProperties": false
+    },
+    "MultiStationPopularity": {
+      "description": "The station popularity dump: one entry per station.  Pretty printed to show one station per line.",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/StationPopularity"
+      }
+    }
+  }
+}
