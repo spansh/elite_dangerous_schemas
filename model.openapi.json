@@ -17,6 +17,14 @@
         "type": "string",
         "enum": ["Fixed","Gimbal","Turret"]
       },
+      "StationName": {
+        "description": "Name of the station",
+        "type": "string"
+      },
+      "SystemName": {
+        "description": "Name of the system.",
+        "type": "string"
+      },
       "ModuleName": {
         "description": "Name of the module.",
         "type": "string",
@@ -787,8 +795,7 @@
         "type": "object",
         "properties": {
           "name": {
-            "description": "Name of the station",
-            "type": "string"
+            "$ref": "#/components/schemas/StationName"
           },
           "id": {
             "description": "Market ID of the station.",
@@ -1097,8 +1104,7 @@
             "minimum": 0
           },
           "name": {
-            "description": "Name of the system.",
-            "type": "string"
+            "$ref": "#/components/schemas/SystemName"
           },
           "coords": {
             "description": "Coordinates of the system.",
@@ -2702,7 +2708,7 @@
             "$ref": "#/components/schemas/Station/properties/id"
           },
           "name": {
-            "$ref": "#/components/schemas/Station/properties/name"
+            "$ref": "#/components/schemas/StationName"
           },
           "system": {
             "description": "The station's system, laid out as in the galaxy dumps.",
@@ -2716,7 +2722,7 @@
                 "$ref": "#/components/schemas/DumpSystem/properties/id64"
               },
               "name": {
-                "$ref": "#/components/schemas/DumpSystem/properties/name"
+                "$ref": "#/components/schemas/SystemName"
               },
               "coords": {
                 "$ref": "#/components/schemas/DumpSystem/properties/coords"
