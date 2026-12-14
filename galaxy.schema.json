@@ -5,6 +5,10 @@
   "description": "Full Galaxy files downloaded from https://spansh.co.uk/downloads",
   "$ref": "#/definitions/MultiDumpSystem",
   "definitions": {
+    "SystemName": {
+      "description": "Name of the system.",
+      "type": "string"
+    },
     "Allegiance": {
       "type": [
         "string",
@@ -89,6 +93,10 @@
       "additionalProperties": {
         "type": "string"
       }
+    },
+    "StationName": {
+      "description": "Name of the station",
+      "type": "string"
     },
     "FactionState": {
       "type": [
@@ -907,8 +915,7 @@
       "type": "object",
       "properties": {
         "name": {
-          "description": "Name of the station",
-          "type": "string"
+          "$ref": "#/definitions/StationName"
         },
         "id": {
           "description": "Market ID of the station.",
@@ -2147,8 +2154,7 @@
           "minimum": 0
         },
         "name": {
-          "description": "Name of the system.",
-          "type": "string"
+          "$ref": "#/definitions/SystemName"
         },
         "coords": {
           "description": "Coordinates of the system.",

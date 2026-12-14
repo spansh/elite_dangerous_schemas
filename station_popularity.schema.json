@@ -10,7 +10,7 @@
       "type": "integer",
       "minimum": 0
     },
-    "name": {
+    "StationName": {
       "description": "Name of the station",
       "type": "string"
     },
@@ -19,7 +19,7 @@
       "type": "integer",
       "minimum": 0
     },
-    "name-2": {
+    "SystemName": {
       "description": "Name of the system.",
       "type": "string"
     },
@@ -90,7 +90,7 @@
           "$ref": "#/definitions/id"
         },
         "name": {
-          "$ref": "#/definitions/name"
+          "$ref": "#/definitions/StationName"
         },
         "system": {
           "description": "The station's system, laid out as in the galaxy dumps.",
@@ -104,7 +104,7 @@
               "$ref": "#/definitions/id64"
             },
             "name": {
-              "$ref": "#/definitions/name-2"
+              "$ref": "#/definitions/SystemName"
             },
             "coords": {
               "$ref": "#/definitions/coords"
