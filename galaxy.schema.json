@@ -83,8 +83,12 @@
       "enum": [
         "Anarchy",
         "High",
+        "High Criminal",
+        "Lawless",
         "Low",
-        "Medium"
+        "Low Criminal",
+        "Medium",
+        "Medium Criminal"
       ]
     },
     "Timestamps": {
@@ -179,7 +183,9 @@
         "Squadron Bank",
         "Fleet Carrier Administration",
         "On Dock Mission",
-        "Fleet Carrier Vendor"
+        "Fleet Carrier Vendor",
+        "Initiatives",
+        "Record Cleaner"
       ]
     },
     "StationType": {

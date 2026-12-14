@@ -68,7 +68,7 @@
       },
       "Service": {
         "type": "string",
-        "enum": ["Flight Controller","Station Operations","Dock","Autodock","Station Menu","Contacts","Refuel","Market","Repair","Workshop","Missions","Search and Rescue","Missions Generated","Restock","Social Space","Black Market","Interstellar Factors Contact","Powerplay","System Colonisation","Crew Lounge","Universal Cartographics","Outfitting","Livery","Construction Services","Shop","Bartender","Vista Genomics","Shipyard","Pioneer Supplies","Apex Interstellar","Tuning","Fleet Carrier Fuel","Fleet Carrier Management","Frontline Solutions","Refinery Contact","Redemption Office","Technology Broker","Material Trader","Squadron Bank","Fleet Carrier Administration","On Dock Mission","Fleet Carrier Vendor"]
+        "enum": ["Flight Controller","Station Operations","Dock","Autodock","Station Menu","Contacts","Refuel","Market","Repair","Workshop","Missions","Search and Rescue","Missions Generated","Restock","Social Space","Black Market","Interstellar Factors Contact","Powerplay","System Colonisation","Crew Lounge","Universal Cartographics","Outfitting","Livery","Construction Services","Shop","Bartender","Vista Genomics","Shipyard","Pioneer Supplies","Apex Interstellar","Tuning","Fleet Carrier Fuel","Fleet Carrier Management","Frontline Solutions","Refinery Contact","Redemption Office","Technology Broker","Material Trader","Squadron Bank","Fleet Carrier Administration","On Dock Mission","Fleet Carrier Vendor","Initiatives","Record Cleaner"]
       },
       "Materials": {
         "type": "array",
@@ -212,7 +212,7 @@
       },
       "Security": {
         "type": "string",
-        "enum": ["Anarchy","High","Low","Medium"]
+        "enum": ["Anarchy","High","High Criminal","Lawless","Low","Low Criminal","Medium","Medium Criminal"]
       },
       "ThargoidState": {
         "type": "string",
@@ -2231,6 +2231,11 @@
           "system_z": {
             "description": "Z coordinate of the system, measured in light years.",
             "type": "number"
+          },
+          "system_region": {
+            "type": "string",
+            "description": "Region the system lies within.",
+            "$ref": "#/components/schemas/Region"
           },
           "system_is_colonised": {
             "description": "Is the system colonised?",

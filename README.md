@@ -141,6 +141,10 @@ Major versions will contain breaking changes.
     * Added Drag Seeker Missile Rack, Emissions Sink Stabiliser, FSD Destabiliser Mine Launcher, Heat Efficient Power
       Plant, Lightweight Thermal Seeker Missile Rack, Manifest Scan Neutraliser, Rapid Plasma Accelerator and Scanner
       Scrambler to the module names
+* 3.9.4
+    * Added High Criminal, Medium Criminal, Low Criminal and Lawless to the security levels
+    * Added Record Cleaner and Initiatives to the station services
+    * Added system_region to stations
 
 ## See Also
 
