@@ -40,7 +40,7 @@
       "Ship": {
         "description": "Ship restrictions for the module.",
         "type": "string",
-        "enum": ["Adder","Alliance Challenger","Alliance Chieftain","Alliance Crusader","Anaconda","Anaconda Mk II","Asp Explorer","Asp Scout","Beluga Liner","Caspian Explorer","Cobra MkIII","Cobra MkIV","Cobra MkV","Corsair","Diamondback Explorer","Diamondback Scout","Dolphin","Eagle","Federal Assault Ship","Federal Corvette","Federal Dropship","Federal Gunship","Fer-de-Lance","Hauler","Imperial Clipper","Imperial Courier","Imperial Cutter","Imperial Eagle","Keelback","Kestrel Mk II","Krait MkII","Krait Phantom","Lynx Highliner","Mamba","Mandalay","Orca","Panther Clipper MkII","Python","Python MkII","Sidewinder","Type-10 Defender","Type-11 Prospector","Type-6 Transporter","Type-7 Transporter","Type-8 Transporter","Type-9 Heavy","Viper MkIII","Viper MkIV","Vulture"]
+        "enum": ["Adder","Alliance Challenger","Alliance Chieftain","Alliance Crusader","Anaconda","Anaconda Mk II","Asp Explorer","Asp Scout","Beluga Liner","Caspian Explorer","Cobra MkIII","Cobra MkIV","Cobra MkV","Copperhead","Corsair","Diamondback Explorer","Diamondback Scout","Dolphin","Eagle","Federal Assault Ship","Federal Corvette","Federal Dropship","Federal Gunship","Fer-de-Lance","Hauler","Imperial Clipper","Imperial Courier","Imperial Cutter","Imperial Eagle","Keelback","Kestrel Mk II","Krait MkII","Krait Phantom","Lynx Highliner","Mamba","Mandalay","Orca","Panther Clipper MkII","Python","Python MkII","Sidewinder","Type-10 Defender","Type-11 Prospector","Type-6 Transporter","Type-7 Transporter","Type-8 Transporter","Type-9 Heavy","Viper MkIII","Viper MkIV","Vulture"]
       },
       "Commodity": {
         "description": "Name of the commidity..",

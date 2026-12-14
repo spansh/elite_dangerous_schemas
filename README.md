@@ -132,6 +132,8 @@ Major versions will contain breaking changes.
 * 3.9.0
     * station_popularity.schema.json for the station popularity download
     * factions.schema.json is titled Spansh Factions
+* 3.9.1
+    * Added Copperhead to the ships
 
 ## See Also
 
