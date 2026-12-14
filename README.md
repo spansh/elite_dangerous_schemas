@@ -137,6 +137,10 @@ Major versions will contain breaking changes.
 * 3.9.2
     * Station and system names are the StationName and SystemName definitions, instead of name and name-2 in
       station_popularity.schema.json
+* 3.9.3
+    * Added Drag Seeker Missile Rack, Emissions Sink Stabiliser, FSD Destabiliser Mine Launcher, Heat Efficient Power
+      Plant, Lightweight Thermal Seeker Missile Rack, Manifest Scan Neutraliser, Rapid Plasma Accelerator and Scanner
+      Scrambler to the module names
 
 ## See Also
 
