@@ -145,6 +145,9 @@ Major versions will contain breaking changes.
     * Added High Criminal, Medium Criminal, Low Criminal and Lawless to the security levels
     * Added Record Cleaner and Initiatives to the station services
     * Added system_region to stations
+* 3.10.0
+    * Added countable to the searchable fields, for the fields whose filter entries can say how many nested entries
+      they match
 
 ## See Also
 

@@ -68,6 +68,13 @@ const fixtures = [
     fails: true
   },
   {
+    // Fields whose entries can be counted
+    file: 'systems_searchable_fields.json',
+    method: 'get',
+    path: '/api/systems/searchable_fields',
+    check: (data) => expect(data.fields.filter((field) => field.countable).map((field) => field.field)).to.have.members(['bodies', 'stations'])
+  },
+  {
     file: 'results_trade_route.json',
     method: 'get',
     path: tradeRouteJob,
