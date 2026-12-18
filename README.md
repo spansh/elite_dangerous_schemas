@@ -151,6 +151,8 @@ Major versions will contain breaking changes.
 * 3.11.0
     * Moved countable from the searchable fields to their subfields, for those whose filter values can say how many
       nested entries they match
+* 3.12.0
+    * Removed trips_per_station from the trade loops request
 
 ## See Also
 

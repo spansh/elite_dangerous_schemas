@@ -1134,13 +1134,6 @@
                     "maximum": 50,
                     "default": 10
                   },
-                  "trips_per_station": {
-                    "type": "integer",
-                    "description": "Trips to consider from each station. Values outside the range are moved inside it.",
-                    "minimum": 1,
-                    "maximum": 100,
-                    "default": 30
-                  },
                   "min_supply": {
                     "type": "integer",
                     "description": "Least stock a commodity must have, measured in tonnes.",
