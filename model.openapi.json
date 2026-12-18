@@ -3007,6 +3007,10 @@
           "autocomplete_url": {
             "type": "string",
             "description": "Where its values are looked up."
+          },
+          "countable": {
+            "type": "boolean",
+            "description": "Its filter value can say how many nested entries have its values, with count: a whole number for exactly that many, or a value and comparison."
           }
         },
         "required": [
@@ -3106,10 +3110,6 @@
           "ranges_by": {
             "type": "string",
             "description": "The subfield its value ranges are broken down by."
-          },
-          "countable": {
-            "type": "boolean",
-            "description": "Its filter entries can say how many nested entries they match, with how_many: a whole number for exactly that many, or a value and comparison."
           }
         },
         "required": [

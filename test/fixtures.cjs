@@ -72,7 +72,14 @@ const fixtures = [
     file: 'systems_searchable_fields.json',
     method: 'get',
     path: '/api/systems/searchable_fields',
-    check: (data) => expect(data.fields.filter((field) => field.countable).map((field) => field.field)).to.have.members(['bodies', 'stations'])
+    check: (data) => {
+      const countable = (name) => {
+        const subfields = data.fields.find((field) => field.field === name).subfields
+        return Object.keys(subfields).filter((subfield) => subfields[subfield].countable)
+      }
+      expect(countable('bodies')).to.have.members(['type', 'subtype'])
+      expect(countable('stations')).to.have.members(['type', 'controlling_minor_faction_state', 'services'])
+    }
   },
   {
     file: 'results_trade_route.json',

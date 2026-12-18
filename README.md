@@ -148,6 +148,9 @@ Major versions will contain breaking changes.
 * 3.10.0
     * Added countable to the searchable fields, for the fields whose filter entries can say how many nested entries
       they match
+* 3.11.0
+    * Moved countable from the searchable fields to their subfields, for those whose filter values can say how many
+      nested entries they match
 
 ## See Also
 
